@@ -79,6 +79,25 @@ async function waitForBallCount(count) {
 async function normalized(selector) {
   return evaluate(`document.querySelector(${JSON.stringify(selector)})?.innerText.replace(/\\s+/g, ' ').trim() || ''`);
 }
+async function assertNoGearOverlap(label) {
+  const snapshot = await evaluate(`(() => {
+    const main = Array.from(document.querySelectorAll('#ironhideView .ironhide-gear-item .gear-copy strong'))
+      .map((el) => el.textContent)
+      .filter((name) => name !== '空余装备槽');
+    const backup = Array.from(document.querySelectorAll('#ironhideView .backup-item .gear-copy strong'))
+      .map((el) => el.textContent);
+    const counts = {};
+    for (const name of [...main, ...backup]) counts[name] = (counts[name] || 0) + 1;
+    return { main, backup, counts };
+  })()`);
+  const overlap = snapshot.backup.filter((name) => snapshot.main.includes(name));
+  assert.deepEqual(overlap, [], `${label}: backup repeats Ironhide gear: ${overlap.join(', ')}`);
+  assert.ok(
+    Object.values(snapshot.counts).every((count) => count <= 2),
+    `${label}: equipment total count exceeds two: ${JSON.stringify(snapshot.counts)}`,
+  );
+  return snapshot;
+}
 
 await send('Runtime.enable');
 await send('Page.enable');
@@ -131,11 +150,11 @@ assert.equal(initial.rowCount, 8);
 assert.deepEqual(initial.gearCounts, [0, 1, 2, 3, 4, 5, 6, 7]);
 assert.equal(initial.currentRows.length, 1);
 assert.equal(initial.recommendedRows.length, 1);
-assert.match(initial.recommendedRows[0], /^2/);
+assert.match(initial.recommendedRows[0], /^3/);
 assert.equal(initial.applyButton, true);
-assert.match(initial.ballText, /推荐购买 2 个/);
-assert.match(initial.ballText, /再买 1 个/);
-assert.match(initial.ballText, /推荐档：六人 21 \+ 球 6 = 27 金 \/ 阈值 30 金/);
+assert.match(initial.ballText, /推荐购买 3 个/);
+assert.match(initial.ballText, /再买 2 个/);
+assert.match(initial.ballText, /推荐档：六人 20 \+ 球 9 = 29 金 \/ 阈值 30 金/);
 assert.match(initial.ballText, /当前 1 球：六人 20 \+ 球 3 = 23 金/);
 assert.match(initial.tableText, /推荐/);
 
@@ -155,15 +174,15 @@ const n2 = await evaluate(`(() => {
 })()`);
 console.log('N=2', n2);
 assert.equal(n2.backup.length, 1);
-assert.match(n2.backup[0], /萨尔贡浓茶/);
 assert.match(n2.backup[0], /给 魔王/);
 for (const forbidden of ['突袭手雷', '不屈弹射器', '坚守盾牌']) {
   assert.equal(n2.mainGears.includes(forbidden), false, `${forbidden} should not be transferable to Ironhide`);
 }
-assert.equal(n2.applyButton, false);
+assert.equal(n2.applyButton, true);
 assert.match(n2.stateText, /当前 2 球：六人 21 \+ 球 6 = 27 金/);
-assert.match(n2.stateText, /推荐购买 2 个/);
+assert.match(n2.stateText, /推荐购买 3 个/);
 assert.equal(n2.lit, '12');
+await assertNoGearOverlap('N=2');
 
 await click('#ironhideBalls [data-ball-step="1"]');
 await waitForBallCount(3);
@@ -176,8 +195,9 @@ const n3 = await evaluate(`(() => ({
 console.log('N=3', n3);
 assert.equal(n3.backupCount, 2);
 assert.match(n3.stateText, /当前 3 球：六人 20 \+ 球 9 = 29 金/);
-assert.equal(n3.applyButton, true);
+assert.equal(n3.applyButton, false);
 assert.doesNotMatch(n3.currentRow, /超出阈值/);
+await assertNoGearOverlap('N=3');
 
 await click('#ironhideBalls [data-ball-step="1"]');
 await waitForBallCount(4);
@@ -185,10 +205,10 @@ const n4Row = await evaluate(`document.querySelector('.ball-table tbody tr.is-cu
 assert.match(n4Row, /超出阈值/);
 
 await click('#ironhideBalls [data-ball-apply]');
-await waitForBallCount(2);
+await waitForBallCount(3);
 assert.equal(await evaluate(`!!document.querySelector('#ironhideBalls [data-ball-apply]')`), false);
 
-for (let count = 3; count <= 8; count += 1) {
+for (let count = 4; count <= 8; count += 1) {
   await click('#ironhideBalls [data-ball-step="1"]');
   await waitForBallCount(count);
 }
@@ -210,16 +230,17 @@ assert.equal(n8.backupCount, 7);
 assert.equal(new Set(n8.hosts).size, 7);
 assert.equal(n8.hosts.includes('暴躁铁皮'), false);
 assert.equal(n8.plusDisabled, true);
-assert.match(n8.stateText, /推荐购买 2 个/);
-assert.match(n8.stateText, /当前 8 球：六人 19 \+ 球 24 = 43 金/);
+assert.match(n8.stateText, /推荐购买 3 个/);
+assert.match(n8.stateText, /当前 8 球：六人 21 \+ 球 24 = 45 金/);
+await assertNoGearOverlap('N=8');
 
 await click('#ironhideBalls [data-ball-apply]');
-await waitForBallCount(2);
+await waitForBallCount(3);
 
 await send('Page.reload', { ignoreCache: true });
 await sleep(900);
 await waitFor(`document.readyState === 'complete' && /BAN位模拟器/.test(document.title)`, 20000);
-await waitForBallCount(2);
+await waitForBallCount(3);
 await waitForPlan();
 const reloaded = await evaluate(`({
   view: document.querySelector('.results-view-tab.is-active')?.dataset.resultView,
@@ -228,8 +249,8 @@ const reloaded = await evaluate(`({
 })`);
 console.log('reloaded', reloaded);
 assert.equal(reloaded.view, 'ironhide');
-assert.equal(reloaded.ballCount, '2');
-assert.match(reloaded.ballText, /当前 2 球/);
+assert.equal(reloaded.ballCount, '3');
+assert.match(reloaded.ballText, /当前 3 球/);
 
 console.log('exceptions', exceptions.length, 'console errors', consoleErrors.length);
 if (exceptions.length) console.log(JSON.stringify(exceptions.slice(0, 2), null, 2));

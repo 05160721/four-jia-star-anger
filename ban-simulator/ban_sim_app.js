@@ -1158,6 +1158,27 @@
       forcedConstraintByIndex.set(candidateIndex, key);
     }
 
+    // Do not reuse an equipment type on both 暴躁铁皮 and the backup bar.
+    // Otherwise the plan can imply needing a third copy of the same gear type
+    // (one on Ironhide plus two independent copies for teammates).
+    const overlapConstraintsByMainName = new Map();
+    const backupGearCount = ballCount - (mode.hasStrategy ? 1 : 0);
+    if (mode.hasStrategy && backupGearCount > 0) {
+      const mainTransferNames = new Set(mode.mainTransferPool);
+      for (let i = 0; i < mode.backupTransferPool.length; i += 1) {
+        const name = mode.backupTransferPool[i];
+        if (!mainTransferNames.has(name)) continue;
+        for (let copy = 0; copy < 2; copy += 1) {
+          const key = `overlap_${i}_${copy}`;
+          constraints[key] = { max: 1 };
+          if (!overlapConstraintsByMainName.has(name)) {
+            overlapConstraintsByMainName.set(name, []);
+          }
+          overlapConstraintsByMainName.get(name).push(key);
+        }
+      }
+    }
+
     const variables = {};
     const binaries = {};
     for (let i = 0; i < candidates.length; i += 1) {
@@ -1179,6 +1200,7 @@
           score: IRONHIDE_WEAK_COVENANTS.has(name) ? -100 : 0,
         };
         if (targetIndex.has(name)) variable[`t${targetIndex.get(name)}`] = 1;
+        for (const key of overlapConstraintsByMainName.get(name) || []) variable[key] = 1;
         variables[`y${i}`] = variable;
         binaries[`y${i}`] = 1;
       }
@@ -1188,6 +1210,9 @@
       for (let copy = 0; copy < 2; copy += 1) {
         const variable = { extraCount: 1 };
         if (targetIndex.has(name)) variable[`t${targetIndex.get(name)}`] = 1;
+        if (mode.hasStrategy && overlapConstraintsByMainName.has(name)) {
+          variable[`overlap_${i}_${copy}`] = 1;
+        }
         variables[`e${i}_${copy}`] = variable;
         binaries[`e${i}_${copy}`] = 1;
       }
@@ -1504,7 +1529,7 @@
       ? '<p class="ironhide-unlit">当前只启用暴躁自用的 1 颗转职球，暂无可分配给队友的备选装备。把转职球数量调到 2 以上可查看备选栏。</p>'
       : '<p class="ironhide-unlit">当前没有启用转职球。把转职球数量调到 1 以上可查看备选栏。</p>';
     const note = mode.hasStrategy
-      ? '迅捷 / 灵巧 / 聚合的转职装备尽量放备选栏；备选栏不够时，只要暴躁能点亮对应盟约仍会留在暴躁。每名非暴躁干员最多携带 1 颗额外转职球。'
+      ? '备选栏不会与暴躁铁皮装备栏重复；迅捷 / 灵巧 / 聚合仍尽量放备选栏。同一转职装备最多给两名队友各一件，每名非暴躁干员最多携带 1 颗额外转职球。'
       : '魔王与 7 名自选干员每人最多携带 1 颗转职球 + 1 件转职装备；所有转职装备都在这里显示。';
     return `
       <section class="planner-block ironhide-backup-block">
