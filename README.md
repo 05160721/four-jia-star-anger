@@ -9,7 +9,7 @@
 
 > **在线试玩**：<https://05160721.github.io/four-jia-star-anger/>  
 > **GitHub 仓库**：<https://github.com/05160721/four-jia-star-anger>  
-> **下载单文件**：[Releases](https://github.com/05160721/four-jia-star-anger/releases/tag/v1.0.0)
+> **下载单文件**：<https://github.com/05160721/four-jia-star-anger/releases/download/v1.0.0/ban-simulator.html>（[Release 页面](https://github.com/05160721/four-jia-star-anger/releases/tag/v1.0.0)）
 
 ![模拟器总览](assets/overview.png)
 
