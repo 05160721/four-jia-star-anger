@@ -1,0 +1,20 @@
+# Local previews and test artifacts
+*_预览*.png
+ban-simulator/shot-*.png
+ban-simulator/planner-*.png
+ban-simulator/probability-desktop.png
+ban-simulator/chrome-cdp-profile/
+ban-simulator/chrome-*.log
+ban-simulator/*.log
+
+# Node / video workspaces
+node_modules/
+promo-video/node_modules/
+promo-video/out/
+promo-video/.cache/
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc

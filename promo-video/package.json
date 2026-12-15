@@ -1,0 +1,18 @@
+{
+  "name": "four-jia-star-anger-promo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Promo video for the 卫戍协议·规程 ban 位模拟器",
+  "scripts": {
+    "studio": "remotion studio src/index.jsx",
+    "render": "remotion render src/index.jsx Promo out/promo.mp4 --codec=h264 --audio-codec=aac --audio-bitrate=320k --crf=18 --pixel-format=yuv420p --disallow-parallel-encoding --overwrite",
+    "still": "remotion still src/index.jsx Promo out/poster.png --frame=90 --overwrite"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.545",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.545"
+  }
+}

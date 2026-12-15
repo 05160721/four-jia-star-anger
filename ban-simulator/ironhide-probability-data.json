@@ -1,0 +1,411 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-15T07:07:07.918Z",
+  "source": {
+    "dataFile": "卫戍协议规程_全干员盟约.json",
+    "operatorCount": 145,
+    "banConfigurations": 116424,
+    "legalCoreBans": 5,
+    "legalMinorBans": 5,
+    "coreCovenants": 10,
+    "bannableMinorCovenants": 11
+  },
+  "planner": {
+    "fixedOperators": [
+      "魔王",
+      "“暴躁铁皮”"
+    ],
+    "chosenCount": 6,
+    "transferCount": 5,
+    "carryNames": [
+      "华法琳",
+      "帕拉斯"
+    ],
+    "defaultCarryVariant": "0-0",
+    "note": "全部 5+5 ban 位等权；每局由规划器求最优 6 人；当前仅保留携带开关均关口径。若同一最优解中存在盟约组合完全相同且可互换的干员，则按其可用人数均分席位。"
+  },
+  "runtimeSeconds": 1649.1,
+  "variants": {
+    "0-0": {
+      "key": "0-0",
+      "carryNames": [
+        "华法琳",
+        "帕拉斯"
+      ],
+      "switches": [
+        false,
+        false
+      ],
+      "carryLabel": "华法琳 关 / 帕拉斯 关",
+      "operatorCount": 73,
+      "probabilitySum": 5.999999999999999,
+      "records": [
+        {
+          "name": "锏",
+          "probability": 0.843537414966,
+          "rawProbability": 0.843537414966
+        },
+        {
+          "name": "烛煌",
+          "probability": 0.777434206006,
+          "rawProbability": 0.777434206006
+        },
+        {
+          "name": "卡涅利安",
+          "probability": 0.551381158524,
+          "rawProbability": 0.551381158524
+        },
+        {
+          "name": "薇薇安娜",
+          "probability": 0.508486222772,
+          "rawProbability": 0.508486222772
+        },
+        {
+          "name": "塔露拉",
+          "probability": 0.437066240638,
+          "rawProbability": 0.437066240638
+        },
+        {
+          "name": "弑君者",
+          "probability": 0.394025286882,
+          "rawProbability": 0.394025286882
+        },
+        {
+          "name": "水月",
+          "probability": 0.342025699169,
+          "rawProbability": 0.342025699169
+        },
+        {
+          "name": "初雪",
+          "probability": 0.31025389954,
+          "rawProbability": 0.31025389954
+        },
+        {
+          "name": "海沫",
+          "probability": 0.230038480038,
+          "rawProbability": 0.230038480038
+        },
+        {
+          "name": "奥尔佳",
+          "probability": 0.192606335463,
+          "rawProbability": 0.192606335463
+        },
+        {
+          "name": "哈洛德",
+          "probability": 0.187761973476,
+          "rawProbability": 0.187761973476
+        },
+        {
+          "name": "佩佩",
+          "probability": 0.150510204082,
+          "rawProbability": 0.150510204082
+        },
+        {
+          "name": "仇白",
+          "probability": 0.110673057102,
+          "rawProbability": 0.110673057102
+        },
+        {
+          "name": "复奏",
+          "probability": 0.101963512678,
+          "rawProbability": 0.101963512678
+        },
+        {
+          "name": "水灯心",
+          "probability": 0.089148285577,
+          "rawProbability": 0.089148285577
+        },
+        {
+          "name": "陨星",
+          "probability": 0.069693533979,
+          "rawProbability": 0.069693533979
+        },
+        {
+          "name": "卡达",
+          "probability": 0.066970727685,
+          "rawProbability": 0.066970727685
+        },
+        {
+          "name": "华法琳",
+          "probability": 0.053373874802,
+          "rawProbability": 0.053373874802
+        },
+        {
+          "name": "真理",
+          "probability": 0.049757781901,
+          "rawProbability": 0.049757781901
+        },
+        {
+          "name": "夜莺",
+          "probability": 0.047112279255,
+          "rawProbability": 0.047112279255
+        },
+        {
+          "name": "异客",
+          "probability": 0.045428777572,
+          "rawProbability": 0.045428777572
+        },
+        {
+          "name": "荒芜拉普兰德",
+          "probability": 0.045274170274,
+          "rawProbability": 0.045274170274
+        },
+        {
+          "name": "棘刺",
+          "probability": 0.037578162578,
+          "rawProbability": 0.037578162578
+        },
+        {
+          "name": "风絮",
+          "probability": 0.031995121281,
+          "rawProbability": 0.031995121281
+        },
+        {
+          "name": "冻河",
+          "probability": 0.031127602556,
+          "rawProbability": 0.031127602556
+        },
+        {
+          "name": "瑰盐",
+          "probability": 0.026901669759,
+          "rawProbability": 0.040464165464
+        },
+        {
+          "name": "流明",
+          "probability": 0.026901669759,
+          "rawProbability": 0.013339174053
+        },
+        {
+          "name": "忍冬",
+          "probability": 0.026403490689,
+          "rawProbability": 0.026403490689
+        },
+        {
+          "name": "莎草",
+          "probability": 0.024651274651,
+          "rawProbability": 0.024651274651
+        },
+        {
+          "name": "凛御银灰",
+          "probability": 0.024419363705,
+          "rawProbability": 0.024419363705
+        },
+        {
+          "name": "引星棘刺",
+          "probability": 0.017968803683,
+          "rawProbability": 0.017968803683
+        },
+        {
+          "name": "旅骨",
+          "probability": 0.017470624613,
+          "rawProbability": 0.017470624613
+        },
+        {
+          "name": "浊心斯卡蒂",
+          "probability": 0.017092695664,
+          "rawProbability": 0.017092695664
+        },
+        {
+          "name": "承曦格雷伊",
+          "probability": 0.015426372569,
+          "rawProbability": 0.015426372569
+        },
+        {
+          "name": "霍尔海雅",
+          "probability": 0.013321995465,
+          "rawProbability": 0.013321995465
+        },
+        {
+          "name": "铃兰",
+          "probability": 0.011415172129,
+          "rawProbability": 0.011415172129
+        },
+        {
+          "name": "焰尾",
+          "probability": 0.009671545386,
+          "rawProbability": 0.009671545386
+        },
+        {
+          "name": "帕拉斯",
+          "probability": 0.007601525459,
+          "rawProbability": 0.007601525459
+        },
+        {
+          "name": "幽灵鲨",
+          "probability": 0.006192881193,
+          "rawProbability": 0.006192881193
+        },
+        {
+          "name": "Miss.Christine",
+          "probability": 0.005892255892,
+          "rawProbability": 0.005892255892
+        },
+        {
+          "name": "溯光星源",
+          "probability": 0.005376898234,
+          "rawProbability": 0.005376898234
+        },
+        {
+          "name": "隐德来希",
+          "probability": 0.005033326462,
+          "rawProbability": 0.005033326462
+        },
+        {
+          "name": "截云",
+          "probability": 0.004706933278,
+          "rawProbability": 0.004706933278
+        },
+        {
+          "name": "圣聆初雪",
+          "probability": 0.00401120044,
+          "rawProbability": 0.00401120044
+        },
+        {
+          "name": "森蚺",
+          "probability": 0.003942486085,
+          "rawProbability": 0.003942486085
+        },
+        {
+          "name": "野鬃",
+          "probability": 0.002765752766,
+          "rawProbability": 0.002765752766
+        },
+        {
+          "name": "迷迭香",
+          "probability": 0.002765752766,
+          "rawProbability": 0.002765752766
+        },
+        {
+          "name": "鸿雪",
+          "probability": 0.002516663231,
+          "rawProbability": 0.002516663231
+        },
+        {
+          "name": "安哲拉",
+          "probability": 0.002052841339,
+          "rawProbability": 0.002052841339
+        },
+        {
+          "name": "波登可",
+          "probability": 0.002018484161,
+          "rawProbability": 0.002018484161
+        },
+        {
+          "name": "深巡",
+          "probability": 0.001150965437,
+          "rawProbability": 0.001150965437
+        },
+        {
+          "name": "伺夜",
+          "probability": 0.000927643785,
+          "rawProbability": 0.000927643785
+        },
+        {
+          "name": "泡泡",
+          "probability": 0.000841750842,
+          "rawProbability": 0.000841750842
+        },
+        {
+          "name": "夕",
+          "probability": 0.000781625782,
+          "rawProbability": 0.000781625782
+        },
+        {
+          "name": "拜松",
+          "probability": 0.000730090016,
+          "rawProbability": 0.000730090016
+        },
+        {
+          "name": "涤火杰西卡",
+          "probability": 0.000704322133,
+          "rawProbability": 0.000704322133
+        },
+        {
+          "name": "折桠",
+          "probability": 0.000584072013,
+          "rawProbability": 0.000584072013
+        },
+        {
+          "name": "角峰",
+          "probability": 0.000438054009,
+          "rawProbability": 0.000438054009
+        },
+        {
+          "name": "贝洛内",
+          "probability": 0.000292036006,
+          "rawProbability": 0.000292036006
+        },
+        {
+          "name": "塞雷娅",
+          "probability": 0.000253384182,
+          "rawProbability": 0.000506768364
+        },
+        {
+          "name": "机械师",
+          "probability": 0.000253384182,
+          "rawProbability": 0
+        },
+        {
+          "name": "斥罪",
+          "probability": 0.000231910946,
+          "rawProbability": 0.000231910946
+        },
+        {
+          "name": "青枳",
+          "probability": 0.000197553769,
+          "rawProbability": 0.000197553769
+        },
+        {
+          "name": "乌啾",
+          "probability": 0.000188964475,
+          "rawProbability": 0.000188964475
+        },
+        {
+          "name": "远牙",
+          "probability": 0.000188964475,
+          "rawProbability": 0.000188964475
+        },
+        {
+          "name": "瑕光",
+          "probability": 9.018759e-05,
+          "rawProbability": 0.00018037518
+        },
+        {
+          "name": "耀骑士临光",
+          "probability": 9.018759e-05,
+          "rawProbability": 0
+        },
+        {
+          "name": "砾",
+          "probability": 8.5892943e-05,
+          "rawProbability": 8.5892943e-05
+        },
+        {
+          "name": "斯卡蒂",
+          "probability": 8.5892943e-05,
+          "rawProbability": 8.5892943e-05
+        },
+        {
+          "name": "温蒂",
+          "probability": 6.012506e-05,
+          "rawProbability": 6.012506e-05
+        },
+        {
+          "name": "赫拉格",
+          "probability": 3.4357177e-05,
+          "rawProbability": 3.4357177e-05
+        },
+        {
+          "name": "白铁",
+          "probability": 3.4357177e-05,
+          "rawProbability": 3.4357177e-05
+        },
+        {
+          "name": "艾雅法拉",
+          "probability": 8.589294e-06,
+          "rawProbability": 8.589294e-06
+        }
+      ]
+    }
+  }
+}

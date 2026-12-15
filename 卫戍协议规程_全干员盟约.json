@@ -1,0 +1,1739 @@
+{
+  "source": {
+    "database": "https://prts.wiki/w/卫戍协议·规程/PRTS盟约记录/干员数据库",
+    "report": "https://prts.wiki/w/卫戍协议·规程/PRTS盟约记录/盟约报告",
+    "update_log": "https://prts.wiki/w/卫戍协议·规程/更新记录",
+    "retrieved": "2026-12-14",
+    "latest_update": "2026/12/02 调整 1.0.1",
+    "supplement": "含用户指定补充的可自带干员「弑君者」（叙拉古/乌萨斯双核心，无附加盟约，2026-12-15）；除该例外外的自选编队干员未收录。"
+  },
+  "categories": {
+    "major": [
+      "炎",
+      "萨尔贡",
+      "维多利亚",
+      "谢拉格",
+      "阿戈尔",
+      "叙拉古",
+      "卡西米尔",
+      "乌萨斯",
+      "伊比利亚",
+      "莱塔尼亚"
+    ],
+    "minor": [
+      "精准",
+      "迅捷",
+      "灵巧",
+      "坚守",
+      "助力",
+      "远见",
+      "奇迹",
+      "投资人",
+      "突袭",
+      "不屈",
+      "调和",
+      "协防干员",
+      "独行",
+      "绝技",
+      "聚合",
+      "奥术"
+    ]
+  },
+  "activation": {
+    "炎": 3,
+    "萨尔贡": 3,
+    "维多利亚": 3,
+    "谢拉格": 3,
+    "阿戈尔": 3,
+    "叙拉古": 3,
+    "卡西米尔": 3,
+    "乌萨斯": 3,
+    "伊比利亚": 3,
+    "莱塔尼亚": 3,
+    "精准": 2,
+    "迅捷": 2,
+    "灵巧": 2,
+    "坚守": 2,
+    "助力": 2,
+    "远见": 2,
+    "奇迹": 2,
+    "投资人": 3,
+    "突袭": 2,
+    "不屈": 2,
+    "调和": 1,
+    "协防干员": 2,
+    "独行": 1,
+    "绝技": 2,
+    "聚合": 2,
+    "奥术": 2
+  },
+  "operators": [
+    {
+      "tier": 1,
+      "name": "折桠",
+      "prototype": null,
+      "major": [
+        "乌萨斯"
+      ],
+      "minor": [
+        "不屈"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 1,
+      "name": "艾丝黛尔",
+      "prototype": null,
+      "major": [
+        "萨尔贡"
+      ],
+      "minor": [
+        "独行"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 1,
+      "name": "幽灵鲨",
+      "prototype": null,
+      "major": [
+        "阿戈尔"
+      ],
+      "minor": [
+        "不屈"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 1,
+      "name": "野鬃",
+      "prototype": null,
+      "major": [
+        "卡西米尔"
+      ],
+      "minor": [
+        "助力"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 1,
+      "name": "慕斯",
+      "prototype": null,
+      "major": [
+        "维多利亚"
+      ],
+      "minor": [],
+      "note": ""
+    },
+    {
+      "tier": 1,
+      "name": "角峰",
+      "prototype": null,
+      "major": [
+        "谢拉格"
+      ],
+      "minor": [
+        "坚守"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 1,
+      "name": "灰喉",
+      "prototype": null,
+      "major": [],
+      "minor": [
+        "精准"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 1,
+      "name": "深靛",
+      "prototype": null,
+      "major": [
+        "伊比利亚"
+      ],
+      "minor": [],
+      "note": ""
+    },
+    {
+      "tier": 1,
+      "name": "卡达",
+      "prototype": null,
+      "major": [],
+      "minor": [
+        "奥术",
+        "灵巧"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 1,
+      "name": "摆渡人",
+      "prototype": null,
+      "major": [],
+      "minor": [
+        "坚守",
+        "不屈"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 1,
+      "name": "夏栎",
+      "prototype": null,
+      "major": [],
+      "minor": [
+        "助力"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 1,
+      "name": "杰克",
+      "prototype": null,
+      "major": [],
+      "minor": [
+        "突袭"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 1,
+      "name": "霜叶",
+      "prototype": null,
+      "major": [],
+      "minor": [
+        "灵巧"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 1,
+      "name": "拜松",
+      "prototype": null,
+      "major": [
+        "炎"
+      ],
+      "minor": [
+        "坚守"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 1,
+      "name": "褐果",
+      "prototype": null,
+      "major": [],
+      "minor": [
+        "聚合"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 1,
+      "name": "烈夏",
+      "prototype": null,
+      "major": [
+        "乌萨斯"
+      ],
+      "minor": [],
+      "note": ""
+    },
+    {
+      "tier": 1,
+      "name": "陨星",
+      "prototype": null,
+      "major": [],
+      "minor": [
+        "迅捷",
+        "灵巧"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 1,
+      "name": "拉普兰德",
+      "prototype": null,
+      "major": [
+        "叙拉古"
+      ],
+      "minor": [
+        "独行"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 1,
+      "name": "地灵",
+      "prototype": null,
+      "major": [
+        "莱塔尼亚"
+      ],
+      "minor": [
+        "独行"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 1,
+      "name": "镜匠",
+      "prototype": null,
+      "major": [],
+      "minor": [
+        "协防干员"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 2,
+      "name": "折光",
+      "prototype": null,
+      "major": [
+        "莱塔尼亚"
+      ],
+      "minor": [
+        "精准"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 2,
+      "name": "蓝毒",
+      "prototype": null,
+      "major": [
+        "伊比利亚"
+      ],
+      "minor": [],
+      "note": ""
+    },
+    {
+      "tier": 2,
+      "name": "泡泡",
+      "prototype": null,
+      "major": [
+        "萨尔贡"
+      ],
+      "minor": [
+        "坚守"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 2,
+      "name": "莎草",
+      "prototype": null,
+      "major": [
+        "萨尔贡"
+      ],
+      "minor": [
+        "聚合"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 2,
+      "name": "雪猎",
+      "prototype": null,
+      "major": [
+        "谢拉格"
+      ],
+      "minor": [
+        "精准"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 2,
+      "name": "砾",
+      "prototype": null,
+      "major": [
+        "卡西米尔"
+      ],
+      "minor": [
+        "不屈"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 2,
+      "name": "复奏",
+      "prototype": null,
+      "major": [
+        "莱塔尼亚",
+        "叙拉古"
+      ],
+      "minor": [
+        "奇迹"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 2,
+      "name": "奥斯塔",
+      "prototype": null,
+      "major": [
+        "叙拉古"
+      ],
+      "minor": [],
+      "note": ""
+    },
+    {
+      "tier": 2,
+      "name": "Miss.Christine",
+      "prototype": null,
+      "major": [
+        "维多利亚"
+      ],
+      "minor": [
+        "奥术"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 2,
+      "name": "哈洛德",
+      "prototype": null,
+      "major": [
+        "维多利亚",
+        "谢拉格"
+      ],
+      "minor": [],
+      "note": ""
+    },
+    {
+      "tier": 2,
+      "name": "云迹",
+      "prototype": null,
+      "major": [],
+      "minor": [
+        "灵巧",
+        "奇迹"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 2,
+      "name": "蛇屠箱",
+      "prototype": null,
+      "major": [],
+      "minor": [
+        "坚守"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 2,
+      "name": "波登可",
+      "prototype": null,
+      "major": [],
+      "minor": [
+        "聚合",
+        "迅捷"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 2,
+      "name": "承曦格雷伊",
+      "prototype": null,
+      "major": [],
+      "minor": [
+        "精准",
+        "灵巧"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 2,
+      "name": "锡人",
+      "prototype": null,
+      "major": [],
+      "minor": [
+        "投资人"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 2,
+      "name": "宴",
+      "prototype": null,
+      "major": [],
+      "minor": [
+        "不屈"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 2,
+      "name": "渡桥",
+      "prototype": null,
+      "major": [],
+      "minor": [
+        "远见"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 2,
+      "name": "星极",
+      "prototype": null,
+      "major": [],
+      "minor": [
+        "奇迹"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 2,
+      "name": "瑰盐",
+      "prototype": null,
+      "major": [
+        "伊比利亚"
+      ],
+      "minor": [
+        "聚合"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 2,
+      "name": "真理",
+      "prototype": null,
+      "major": [
+        "乌萨斯"
+      ],
+      "minor": [
+        "奥术"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 2,
+      "name": "铸铁",
+      "prototype": null,
+      "major": [],
+      "minor": [
+        "突袭"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 2,
+      "name": "星源",
+      "prototype": null,
+      "major": [],
+      "minor": [
+        "助力",
+        "奇迹"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 2,
+      "name": "安哲拉",
+      "prototype": null,
+      "major": [
+        "阿戈尔"
+      ],
+      "minor": [
+        "助力"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 2,
+      "name": "截云",
+      "prototype": null,
+      "major": [
+        "炎"
+      ],
+      "minor": [
+        "精准"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 3,
+      "name": "车尔尼",
+      "prototype": null,
+      "major": [
+        "莱塔尼亚"
+      ],
+      "minor": [
+        "坚守"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 3,
+      "name": "卡涅利安",
+      "prototype": "Pith(卫戍协议)",
+      "major": [
+        "莱塔尼亚",
+        "萨尔贡"
+      ],
+      "minor": [
+        "迅捷"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 3,
+      "name": "乌啾",
+      "prototype": null,
+      "major": [
+        "乌萨斯"
+      ],
+      "minor": [
+        "聚合"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 3,
+      "name": "海沫",
+      "prototype": null,
+      "major": [
+        "伊比利亚"
+      ],
+      "minor": [
+        "灵巧"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 3,
+      "name": "旅骨",
+      "prototype": null,
+      "major": [
+        "伊比利亚"
+      ],
+      "minor": [
+        "精准"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 3,
+      "name": "风絮",
+      "prototype": null,
+      "major": [
+        "炎"
+      ],
+      "minor": [
+        "聚合"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 3,
+      "name": "极光",
+      "prototype": null,
+      "major": [
+        "谢拉格"
+      ],
+      "minor": [],
+      "note": ""
+    },
+    {
+      "tier": 3,
+      "name": "耶拉",
+      "prototype": null,
+      "major": [
+        "谢拉格"
+      ],
+      "minor": [
+        "奇迹"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 3,
+      "name": "初雪",
+      "prototype": null,
+      "major": [
+        "谢拉格"
+      ],
+      "minor": [
+        "协防干员",
+        "迅捷"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 3,
+      "name": "深巡",
+      "prototype": null,
+      "major": [
+        "阿戈尔"
+      ],
+      "minor": [
+        "坚守"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 3,
+      "name": "斯卡蒂",
+      "prototype": "Sharp(卫戍协议)",
+      "major": [
+        "阿戈尔"
+      ],
+      "minor": [
+        "突袭"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 3,
+      "name": "瑕光",
+      "prototype": "预备干员-重装(卫戍协议)",
+      "major": [
+        "卡西米尔"
+      ],
+      "minor": [
+        "突袭"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 3,
+      "name": "忍冬",
+      "prototype": "郁金香(卫戍协议)",
+      "major": [
+        "叙拉古"
+      ],
+      "minor": [
+        "迅捷"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 3,
+      "name": "伺夜",
+      "prototype": null,
+      "major": [
+        "叙拉古"
+      ],
+      "minor": [
+        "精准"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 3,
+      "name": "水灯心",
+      "prototype": null,
+      "major": [
+        "维多利亚"
+      ],
+      "minor": [
+        "独行",
+        "灵巧"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 3,
+      "name": "空弦",
+      "prototype": "Stormeye(卫戍协议)",
+      "major": [],
+      "minor": [
+        "精准",
+        "远见"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 3,
+      "name": "吉星",
+      "prototype": null,
+      "major": [],
+      "minor": [
+        "奇迹"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 3,
+      "name": "伊桑",
+      "prototype": null,
+      "major": [],
+      "minor": [
+        "奥术",
+        "突袭"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 3,
+      "name": "罗比菈塔",
+      "prototype": null,
+      "major": [],
+      "minor": [
+        "坚守",
+        "助力"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 3,
+      "name": "历阵锐枪芬",
+      "prototype": null,
+      "major": [
+        "卡西米尔"
+      ],
+      "minor": [
+        "远见"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 3,
+      "name": "凯瑟琳",
+      "prototype": null,
+      "major": [
+        "维多利亚"
+      ],
+      "minor": [
+        "远见"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 3,
+      "name": "盟约·辅助干员",
+      "prototype": null,
+      "major": [],
+      "minor": [
+        "调和"
+      ],
+      "note": "特殊支援单位"
+    },
+    {
+      "tier": 3,
+      "name": "风丸",
+      "prototype": null,
+      "major": [],
+      "minor": [
+        "不屈"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 3,
+      "name": "至简",
+      "prototype": null,
+      "major": [
+        "萨尔贡"
+      ],
+      "minor": [],
+      "note": ""
+    },
+    {
+      "tier": 3,
+      "name": "奥尔佳",
+      "prototype": null,
+      "major": [
+        "乌萨斯"
+      ],
+      "minor": [
+        "灵巧"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 3,
+      "name": "青枳",
+      "prototype": null,
+      "major": [],
+      "minor": [
+        "坚守",
+        "迅捷"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 3,
+      "name": "诗怀雅",
+      "prototype": null,
+      "major": [
+        "炎"
+      ],
+      "minor": [],
+      "note": ""
+    },
+    {
+      "tier": 4,
+      "name": "黑键",
+      "prototype": "Pith(卫戍协议)",
+      "major": [
+        "莱塔尼亚"
+      ],
+      "minor": [],
+      "note": ""
+    },
+    {
+      "tier": 4,
+      "name": "艾雅法拉",
+      "prototype": "预备干员-术师(卫戍协议)",
+      "major": [
+        "莱塔尼亚"
+      ],
+      "minor": [
+        "奥术"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 4,
+      "name": "赫拉格",
+      "prototype": "预备干员-近卫(卫戍协议)",
+      "major": [
+        "乌萨斯"
+      ],
+      "minor": [
+        "突袭"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 4,
+      "name": "维伊",
+      "prototype": null,
+      "major": [
+        "乌萨斯"
+      ],
+      "minor": [],
+      "note": ""
+    },
+    {
+      "tier": 4,
+      "name": "温蒂",
+      "prototype": "Misery(卫戍协议)",
+      "major": [
+        "伊比利亚"
+      ],
+      "minor": [
+        "坚守"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 4,
+      "name": "流明",
+      "prototype": null,
+      "major": [
+        "伊比利亚"
+      ],
+      "minor": [
+        "聚合"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 4,
+      "name": "余",
+      "prototype": "Mechanist(卫戍协议)",
+      "major": [
+        "炎"
+      ],
+      "minor": [],
+      "note": ""
+    },
+    {
+      "tier": 4,
+      "name": "森蚺",
+      "prototype": "Sharp(卫戍协议)",
+      "major": [
+        "萨尔贡"
+      ],
+      "minor": [
+        "不屈"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 4,
+      "name": "灵知",
+      "prototype": "Raidian(卫戍协议)",
+      "major": [
+        "谢拉格"
+      ],
+      "minor": [],
+      "note": ""
+    },
+    {
+      "tier": 4,
+      "name": "归溟幽灵鲨",
+      "prototype": "Misery(卫戍协议)",
+      "major": [
+        "阿戈尔"
+      ],
+      "minor": [],
+      "note": ""
+    },
+    {
+      "tier": 4,
+      "name": "水月",
+      "prototype": "Misery(卫戍协议)",
+      "major": [
+        "阿戈尔"
+      ],
+      "minor": [
+        "灵巧"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 4,
+      "name": "远牙",
+      "prototype": "Stormeye(卫戍协议)",
+      "major": [
+        "卡西米尔"
+      ],
+      "minor": [
+        "精准"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 4,
+      "name": "玛恩纳",
+      "prototype": "领主·Sharp",
+      "major": [
+        "卡西米尔"
+      ],
+      "minor": [],
+      "note": ""
+    },
+    {
+      "tier": 4,
+      "name": "涤火杰西卡",
+      "prototype": "Mechanist(卫戍协议)",
+      "major": [
+        "维多利亚"
+      ],
+      "minor": [
+        "坚守"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 4,
+      "name": "白铁",
+      "prototype": "Raidian(卫戍协议)",
+      "major": [
+        "维多利亚"
+      ],
+      "minor": [
+        "助力"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 4,
+      "name": "斥罪",
+      "prototype": "Mechanist(卫戍协议)",
+      "major": [
+        "叙拉古"
+      ],
+      "minor": [
+        "不屈"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 4,
+      "name": "W",
+      "prototype": "Stormeye(卫戍协议)",
+      "major": [],
+      "minor": [
+        "迅捷"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 4,
+      "name": "霍尔海雅",
+      "prototype": "Pith(卫戍协议)",
+      "major": [],
+      "minor": [
+        "奥术",
+        "精准"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 4,
+      "name": "山",
+      "prototype": "预备干员-近卫(卫戍协议)",
+      "major": [],
+      "minor": [
+        "投资人"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 4,
+      "name": "淬羽赫默",
+      "prototype": null,
+      "major": [],
+      "minor": [
+        "助力"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 4,
+      "name": "赫德雷",
+      "prototype": "Sharp(卫戍协议)",
+      "major": [],
+      "minor": [
+        "突袭"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 4,
+      "name": "夜莺",
+      "prototype": "Touch(卫戍协议)",
+      "major": [],
+      "minor": [
+        "聚合",
+        "协防干员"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 4,
+      "name": "仇白",
+      "prototype": "Sharp(卫戍协议)",
+      "major": [
+        "炎"
+      ],
+      "minor": [
+        "灵巧"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 4,
+      "name": "异客",
+      "prototype": "Pith(卫戍协议)",
+      "major": [
+        "萨尔贡"
+      ],
+      "minor": [
+        "奥术"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 4,
+      "name": "安洁莉娜",
+      "prototype": "Raidian(卫戍协议)",
+      "major": [
+        "叙拉古"
+      ],
+      "minor": [
+        "奇迹"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 4,
+      "name": "华法琳",
+      "prototype": null,
+      "major": [],
+      "minor": [
+        "灵巧",
+        "聚合"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 4,
+      "name": "寒檀",
+      "prototype": null,
+      "major": [],
+      "minor": [
+        "远见"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 5,
+      "name": "纯烬艾雅法拉",
+      "prototype": "Touch(卫戍协议)",
+      "major": [
+        "莱塔尼亚"
+      ],
+      "minor": [
+        "聚合",
+        "远见"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 5,
+      "name": "怒潮凛冬",
+      "prototype": "领主·Sharp",
+      "major": [
+        "乌萨斯"
+      ],
+      "minor": [
+        "奇迹"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 5,
+      "name": "艾丽妮",
+      "prototype": "预备干员-近卫(卫戍协议)",
+      "major": [
+        "伊比利亚"
+      ],
+      "minor": [
+        "独行"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 5,
+      "name": "棘刺",
+      "prototype": "领主·Sharp",
+      "major": [
+        "伊比利亚"
+      ],
+      "minor": [
+        "奥术"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 5,
+      "name": "黍",
+      "prototype": "Mechanist(卫戍协议)",
+      "major": [
+        "炎"
+      ],
+      "minor": [
+        "远见"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 5,
+      "name": "佩佩",
+      "prototype": "Sharp(卫戍协议)",
+      "major": [
+        "萨尔贡"
+      ],
+      "minor": [
+        "灵巧"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 5,
+      "name": "圣聆初雪",
+      "prototype": "Pith(卫戍协议)",
+      "major": [
+        "谢拉格"
+      ],
+      "minor": [
+        "奥术"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 5,
+      "name": "凛御银灰",
+      "prototype": "郁金香(卫戍协议)",
+      "major": [
+        "谢拉格"
+      ],
+      "minor": [
+        "灵巧",
+        "投资人"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 5,
+      "name": "歌蕾蒂娅",
+      "prototype": null,
+      "major": [
+        "阿戈尔"
+      ],
+      "minor": [],
+      "note": ""
+    },
+    {
+      "tier": 5,
+      "name": "乌尔比安",
+      "prototype": "预备干员-近卫(卫戍协议)",
+      "major": [
+        "阿戈尔"
+      ],
+      "minor": [],
+      "note": ""
+    },
+    {
+      "tier": 5,
+      "name": "薇薇安娜",
+      "prototype": "郁金香(卫戍协议)",
+      "major": [
+        "莱塔尼亚",
+        "卡西米尔"
+      ],
+      "minor": [
+        "奥术"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 5,
+      "name": "铃兰",
+      "prototype": "Raidian(卫戍协议)",
+      "major": [
+        "叙拉古"
+      ],
+      "minor": [
+        "聚合"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 5,
+      "name": "贝洛内",
+      "prototype": "Sharp(卫戍协议)",
+      "major": [
+        "叙拉古"
+      ],
+      "minor": [
+        "突袭"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 5,
+      "name": "维娜·维多利亚",
+      "prototype": "领主·Sharp",
+      "major": [
+        "维多利亚"
+      ],
+      "minor": [
+        "奇迹"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 5,
+      "name": "迷迭香",
+      "prototype": "Stormeye(卫戍协议)",
+      "major": [],
+      "minor": [
+        "精准",
+        "助力"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 5,
+      "name": "隐德来希",
+      "prototype": "Sharp(卫戍协议)",
+      "major": [],
+      "minor": [
+        "灵巧",
+        "不屈"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 5,
+      "name": "塞雷娅",
+      "prototype": "Mechanist(卫戍协议)",
+      "major": [],
+      "minor": [
+        "坚守",
+        "协防干员"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 5,
+      "name": "溯光星源",
+      "prototype": null,
+      "major": [],
+      "minor": [
+        "奥术",
+        "迅捷"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 5,
+      "name": "老鲤",
+      "prototype": "Misery(卫戍协议)",
+      "major": [
+        "炎"
+      ],
+      "minor": [
+        "投资人"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 5,
+      "name": "Mon3tr",
+      "prototype": "Touch(卫戍协议)",
+      "major": [],
+      "minor": [
+        "协防干员"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 5,
+      "name": "可露希尔",
+      "prototype": "郁金香(卫戍协议)",
+      "major": [],
+      "minor": [
+        "投资人"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 5,
+      "name": "“暴躁铁皮”",
+      "prototype": null,
+      "major": [],
+      "minor": [
+        "协防干员"
+      ],
+      "note": "特殊支援单位"
+    },
+    {
+      "tier": 5,
+      "name": "鸿雪",
+      "prototype": "Stormeye(卫戍协议)",
+      "major": [
+        "萨尔贡"
+      ],
+      "minor": [
+        "精准"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 5,
+      "name": "焰尾",
+      "prototype": "预备干员-先锋(卫戍协议)",
+      "major": [
+        "卡西米尔"
+      ],
+      "minor": [
+        "迅捷"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 5,
+      "name": "冻河",
+      "prototype": "Stormeye(卫戍协议)",
+      "major": [
+        "乌萨斯"
+      ],
+      "minor": [
+        "迅捷"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 5,
+      "name": "阿米娅(医疗)",
+      "prototype": null,
+      "major": [],
+      "minor": [
+        "奇迹"
+      ],
+      "note": "医疗形态"
+    },
+    {
+      "tier": 6,
+      "name": "引星棘刺",
+      "prototype": "Misery(卫戍协议)",
+      "major": [
+        "伊比利亚"
+      ],
+      "minor": [
+        "迅捷"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 6,
+      "name": "烛煌",
+      "prototype": "预备干员-术师(卫戍协议)",
+      "major": [
+        "炎",
+        "维多利亚"
+      ],
+      "minor": [
+        "迅捷"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 6,
+      "name": "浊心斯卡蒂",
+      "prototype": "Raidian(卫戍协议)",
+      "major": [
+        "阿戈尔"
+      ],
+      "minor": [
+        "聚合"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 6,
+      "name": "克莱门莎",
+      "prototype": "领主·Sharp",
+      "major": [
+        "阿戈尔"
+      ],
+      "minor": [],
+      "note": ""
+    },
+    {
+      "tier": 6,
+      "name": "耀骑士临光",
+      "prototype": "预备干员-近卫(卫戍协议)",
+      "major": [
+        "卡西米尔"
+      ],
+      "minor": [
+        "突袭"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 6,
+      "name": "荒芜拉普兰德",
+      "prototype": "Pith(卫戍协议)",
+      "major": [
+        "叙拉古"
+      ],
+      "minor": [
+        "奥术"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 6,
+      "name": "酒神",
+      "prototype": "Raidian(卫戍协议)",
+      "major": [
+        "维多利亚"
+      ],
+      "minor": [],
+      "note": ""
+    },
+    {
+      "tier": 6,
+      "name": "逻各斯",
+      "prototype": "Pith(卫戍协议)",
+      "major": [],
+      "minor": [
+        "奥术",
+        "远见"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 6,
+      "name": "真言",
+      "prototype": "预备干员-术师(卫戍协议)",
+      "major": [
+        "萨尔贡"
+      ],
+      "minor": [],
+      "note": ""
+    },
+    {
+      "tier": 6,
+      "name": "妮芙",
+      "prototype": "预备干员-术师(卫戍协议)",
+      "major": [],
+      "minor": [
+        "迅捷",
+        "远见"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 6,
+      "name": "遥",
+      "prototype": "Raidian(卫戍协议)",
+      "major": [],
+      "minor": [
+        "聚合",
+        "奇迹"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 6,
+      "name": "魔王",
+      "prototype": null,
+      "major": [],
+      "minor": [
+        "调和"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 6,
+      "name": "史尔特尔",
+      "prototype": "Sharp(卫戍协议)",
+      "major": [],
+      "minor": [
+        "突袭",
+        "不屈"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 6,
+      "name": "锏",
+      "prototype": "Sharp(卫戍协议)",
+      "major": [
+        "卡西米尔",
+        "谢拉格",
+        "莱塔尼亚"
+      ],
+      "minor": [],
+      "note": ""
+    },
+    {
+      "tier": 6,
+      "name": "机械师",
+      "prototype": null,
+      "major": [],
+      "minor": [
+        "协防干员",
+        "坚守"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 6,
+      "name": "塔露拉",
+      "prototype": "Sharp(卫戍协议)",
+      "major": [
+        "乌萨斯"
+      ],
+      "minor": [
+        "奥术",
+        "协防干员"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 6,
+      "name": "夕",
+      "prototype": "Pith(卫戍协议)",
+      "major": [
+        "炎"
+      ],
+      "minor": [
+        "奥术"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 6,
+      "name": "缪尔赛思",
+      "prototype": "郁金香(卫戍协议)",
+      "major": [],
+      "minor": [
+        "协防干员"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 6,
+      "name": "蕾缪安",
+      "prototype": "Stormeye(卫戍协议)",
+      "major": [],
+      "minor": [
+        "精准",
+        "迅捷"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 6,
+      "name": "帕拉斯",
+      "prototype": "Mechanist(卫戍协议)",
+      "major": [],
+      "minor": [
+        "灵巧",
+        "助力"
+      ],
+      "note": ""
+    },
+    {
+      "tier": 6,
+      "name": "弑君者",
+      "prototype": null,
+      "major": [
+        "叙拉古",
+        "乌萨斯"
+      ],
+      "minor": [],
+      "note": "可自带干员"
+    }
+  ],
+  "counts": {
+    "operators": 145,
+    "major_covenants": 10,
+    "minor_covenants": 16,
+    "major_relations": 102,
+    "minor_relations": 153,
+    "tier_counts": {
+      "1": 20,
+      "2": 24,
+      "3": 27,
+      "4": 27,
+      "5": 26,
+      "6": 21
+    },
+    "minor_member_counts": {
+      "精准": 13,
+      "迅捷": 14,
+      "灵巧": 15,
+      "坚守": 13,
+      "助力": 9,
+      "远见": 9,
+      "奇迹": 11,
+      "投资人": 5,
+      "突袭": 10,
+      "不屈": 10,
+      "调和": 2,
+      "协防干员": 9,
+      "独行": 5,
+      "绝技": 0,
+      "聚合": 13,
+      "奥术": 15
+    },
+    "prototype_pairs": 67,
+    "distinct_prototype_names": 13
+  }
+}

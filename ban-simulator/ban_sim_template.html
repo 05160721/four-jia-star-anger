@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#04100f">
+  <title>终极模拟 · BAN位模拟器｜卫戍协议·规程</title>
+  <style>
+__CSS__
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="brand-block">
+        <div class="brand-mark" aria-hidden="true">
+          <span>SP</span>
+          <small>REG</small>
+        </div>
+        <div class="brand-copy">
+          <p class="eyebrow">ARKNIGHTS · STRONGHOLD PROTOCOL</p>
+          <h1><span class="title-en">BAN</span>位模拟器</h1>
+          <p class="subtitle">卫戍协议·规程 <span class="sep">/</span> 序列Ⅰ <span class="sep">/</span> AC-MP-4</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <span class="difficulty-pill" title="终极模拟：5 个核心盟约 + 5 个附加盟约">
+          <i></i><span>终极模拟</span><b>5 + 5</b>
+        </span>
+        <button class="ghost-button" id="rulesOpenBtn" type="button">规则说明</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="panel control-panel" aria-label="禁用位选择">
+        <div class="panel-heading">
+          <div>
+            <p class="overline">MATCH CONFIG</p>
+            <h2>确认本局禁用位</h2>
+          </div>
+          <span class="status-pill" id="selectionStatus"><i></i>未选满</span>
+        </div>
+        <p class="panel-lede">勾选本局禁用的盟约。右侧会实时反显每个盟约仍可用的干员，以及完整可用卡池。</p>
+
+        <div class="meter-card">
+          <div class="meter-row">
+            <span class="meter-label">核心盟约</span>
+            <span class="meter-count"><b id="coreCount">0</b> / 5</span>
+          </div>
+          <div class="meter" id="coreMeter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="meter-card">
+          <div class="meter-row">
+            <span class="meter-label">附加盟约</span>
+            <span class="meter-count"><b id="minorCount">0</b> / 5</span>
+          </div>
+          <div class="meter danger" id="minorMeter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+
+        <div class="control-actions">
+          <button class="btn btn-primary" id="randomAllBtn" type="button">随机一套 <span class="btn-glyph" aria-hidden="true">✦</span></button>
+          <button class="btn" id="randomFillBtn" type="button">补齐随机</button>
+          <button class="btn" id="clearBtn" type="button">清空</button>
+        </div>
+
+        <div class="ban-group">
+          <div class="group-heading">
+            <span class="group-dot"></span>
+            <h3>核心盟约</h3>
+            <span class="group-kicker">CORE</span>
+          </div>
+          <div class="chip-grid" id="coreChips"></div>
+        </div>
+
+        <div class="ban-group">
+          <div class="group-heading">
+            <span class="group-dot minor"></span>
+            <h3>附加盟约</h3>
+            <span class="group-kicker">ADD-ON</span>
+          </div>
+          <p class="group-note">其中 <b>投资人、调和、协防干员、独行、绝技</b> 固定不进入禁用池。</p>
+          <div class="chip-grid" id="minorChips"></div>
+        </div>
+
+        <div class="rule-strip">
+          <span class="rule-mark">!</span>
+          <p>核心盟约看「所属核心全被ban」，无核心干员看「小盟约全被ban」；被ban只限制入池，凑够人数/转职后仍可点亮。</p>
+        </div>
+      </aside>
+
+      <section class="panel results-panel" aria-label="本局反显、机械队、人工队与⭐😡指数排行榜">
+        <div class="results-top">
+          <div class="results-title">
+            <div class="results-view-switch" role="tablist" aria-label="切换界面">
+              <button class="results-view-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="resultsBody" data-result-view="matrix">
+                <span class="results-view-kicker">LIVE MATRIX</span>
+                <span class="results-view-name">本局反显</span>
+              </button>
+              <button class="results-view-tab" type="button" role="tab" aria-selected="false" aria-controls="ironhideView" data-result-view="ironhide">
+                <span class="results-view-kicker">MECH TEAM</span>
+                <span class="results-view-name">机械队</span>
+              </button>
+              <button class="results-view-tab" type="button" role="tab" aria-selected="false" aria-controls="manualView" data-result-view="manual">
+                <span class="results-view-kicker">MANUAL TEAM</span>
+                <span class="results-view-name">人工队</span>
+              </button>
+              <button class="results-view-tab" type="button" role="tab" aria-selected="false" aria-controls="probabilityView" data-result-view="probability" aria-label="⭐😡指数排行榜" title="⭐😡指数排行榜">
+                <span class="results-view-kicker">STAR-ANGRY INDEX</span>
+                <span class="results-view-name results-view-name-rank"><img class="results-view-rank-icon" src="__RANK_ICON_DATA__" alt="">指数排行榜</span>
+              </button>
+            </div>
+          </div>
+          <div class="stat-strip">
+            <div class="stat">
+              <span>核心未ban</span>
+              <strong id="statCore">5</strong><small>/ 10</small>
+            </div>
+            <div class="stat">
+              <span>附加未ban</span>
+              <strong id="statMinor">11</strong><small>/ 16</small>
+            </div>
+            <div class="stat">
+              <span>可用干员</span>
+              <strong id="statAvailable">0</strong><small id="statAvailableDenom">/ 145</small>
+            </div>
+            <div class="stat danger">
+              <span>禁用干员</span>
+              <strong id="statBanned">0</strong><small>名</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="tabs-bar" id="tabsBar">
+          <div class="tabs" role="tablist" aria-label="结果视图">
+            <button class="tab is-active" type="button" role="tab" aria-selected="true" aria-controls="resultsBody" data-tab="active">未ban盟约<span class="tab-count" id="tabCountActive">16</span></button>
+            <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="resultsBody" data-tab="all">全部盟约<span class="tab-count" id="tabCountAll">26</span></button>
+            <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="resultsBody" data-tab="available">可用干员<span class="tab-count" id="tabCountAvailable">0</span></button>
+            <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="resultsBody" data-tab="disabled">禁用干员<span class="tab-count" id="tabCountDisabled">0</span></button>
+          </div>
+        </div>
+
+        <div class="results-body" id="resultsBody" role="tabpanel"></div>
+
+        <div class="ironhide-view" id="ironhideView" role="tabpanel" hidden>
+          <div class="ironhide-head">
+            <div class="ironhide-heading">
+              <p class="ironhide-sub">魔王（调和 +1）+ 精锐暴躁铁皮（6 装备槽） → 自动从当前 ban 位求 6 人、暴躁转职装备与备选栏的最优组合，并按成本阈值推荐转职球数量。</p>
+            </div>
+            <div class="ironhide-tools">
+              <span class="ironhide-mode">总数优先 · 灵巧 › 核心 › 其他</span>
+              <button class="ghost-button" id="ironhideRefreshBtn" type="button">重新求解</button>
+            </div>
+          </div>
+          <div class="ironhide-fixed" id="ironhideFixed"></div>
+          <div class="planner-carry-row" id="ironhideCarries" role="group" aria-label="默认携带干员"></div>
+          <div class="planner-ball-row" id="ironhideBalls" role="group" aria-label="转职球数量"></div>
+          <div class="ironhide-body" id="ironhideBody"></div>
+        </div>
+
+        <div class="ironhide-view" id="manualView" role="tabpanel" hidden aria-label="人工队">
+          <div class="ironhide-head">
+            <div class="ironhide-heading">
+              <p class="ironhide-sub">魔王（调和 +1） → 不使用暴躁铁皮策略；从当前 ban 位求 7 名自选干员。魔王与 7 人各有 2 个装备槽，不能叠加暴躁铁皮的 6 装备槽。</p>
+            </div>
+            <div class="ironhide-tools">
+              <span class="ironhide-mode">总数优先 · 灵巧 › 核心 › 其他</span>
+              <button class="ghost-button" id="manualRefreshBtn" type="button">重新求解</button>
+            </div>
+          </div>
+          <div class="ironhide-fixed" id="manualFixed"></div>
+          <div class="planner-carry-row" id="manualCarries" role="group" aria-label="人工队默认携带干员"></div>
+          <div class="planner-ball-row" id="manualBalls" role="group" aria-label="人工队转职球数量"></div>
+          <div class="ironhide-body" id="manualBody"></div>
+        </div>
+
+        <div class="ironhide-view probability-view" id="probabilityView" role="tabpanel" hidden aria-label="⭐😡指数排行榜">
+          <div id="probabilityContent"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-copy">
+        <p>非官方模拟器 · 数据取自 PRTS《卫戍协议·规程》序列Ⅰ（2026-12-14），另含按要求补充的可自带干员「弑君者」。共 145 条参战记录，含 2 名特殊支援单位与 1 名可自带干员；原型干员与对应预设共用盟约，不另计。</p>
+        <p>除「弑君者」外，其余自选编队额外加入的非预设 6★ 干员不在本表。规则按当前终极模拟（5 核心 + 5 附加）整理。干员头像取自 PRTS 的游戏头像资源。规划视图内置 jsLPSolver（Unlicense）做最优组合求解。</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://prts.wiki/w/卫戍协议·规程/PRTS盟约记录/盟约报告" target="_blank" rel="noreferrer">PRTS 盟约报告 ↗</a>
+        <a href="https://prts.wiki/w/卫戍协议/帮助v2" target="_blank" rel="noreferrer">官方帮助 ↗</a>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog class="rules-dialog" id="rulesDialog" aria-labelledby="rulesTitle">
+    <div class="dialog-panel">
+      <div class="dialog-head">
+        <div>
+          <p class="overline">RULESET / ABYSS</p>
+          <h2 id="rulesTitle">终极模拟 · BAN 位规则</h2>
+        </div>
+        <button class="icon-button" id="rulesCloseBtn" type="button" aria-label="关闭规则说明">×</button>
+      </div>
+      <div class="dialog-body">
+        <section class="rule-section">
+          <h3><span>01</span>禁用数量</h3>
+          <p>每局随机禁用 <strong>5 个核心盟约</strong> 与 <strong>5 个附加盟约</strong>，共 10 个 BAN 位；全队共享，不是玩家手选。被 ban 只影响哪些干员能进入调配池，不会直接把盟约本身判死。</p>
+        </section>
+        <section class="rule-section">
+          <h3><span>02</span>干员出局判定</h3>
+          <ul>
+            <li>有核心盟约的干员：<strong>所有核心盟约都被 ban</strong>才会移出可入池名单；任意一个核心盟约未被 ban，就仍会留在卡池。</li>
+            <li>没有核心盟约的干员：<strong>所有小盟约都被 ban</strong>才会移出；只 ban 其中一部分仍会留在卡池。</li>
+            <li>被 ban 的盟约仍可能点亮：只要最终凑够激活计数（可以靠双核心干员、调和 +1、变形同构体转职等），它的图标就会亮起。被 ban 的小盟约也不会因为核心盟约亮着就被自动移除成员。</li>
+          </ul>
+        </section>
+        <section class="rule-section">
+          <h3><span>03</span>固定不进入禁用池</h3>
+          <p>以下五个附加盟约不会被随机禁用：</p>
+          <div class="rule-chips">
+            <span class="rule-chip">投资人</span>
+            <span class="rule-chip">调和</span>
+            <span class="rule-chip">协防干员</span>
+            <span class="rule-chip">独行</span>
+            <span class="rule-chip">绝技</span>
+          </div>
+        </section>
+        <section class="rule-section">
+          <h3><span>04</span>数据范围</h3>
+          <p>145 条参战记录：142 条预设/原型记录 + 2 名特殊支援单位（盟约·辅助干员、暴躁铁皮）+ 1 名可自带干员「弑君者」（按提供资料补充：叙拉古/乌萨斯双核心，无附加盟约）。67 条记录另配对了原型干员，原型与对应预设共用盟约与特质。除「弑君者」外，其余自选编队额外加入的非预设 6★ 干员未收录。</p>
+        </section>
+        <div class="dialog-note">
+          注：当前《规程·序列Ⅰ》的「终极模拟」是联合/同盟难度。个人模拟的规程等级采用「核心盟约分两组二选一」的规则，不要与这里的随机 5+5 混淆。
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script id="app-data" type="application/json">__DATA_JSON__</script>
+  <script id="avatar-data" type="application/json">__AVATAR_JSON__</script>
+  <script id="probability-data" type="application/json">__PROBABILITY_JSON__</script>
+  <script id="manual-probability-data" type="application/json">__MANUAL_PROBABILITY_JSON__</script>
+  <script>
+__SOLVER_JS__
+  </script>
+  <script>
+__JS__
+  </script>
+</body>
+</html>
