@@ -8,7 +8,8 @@
 单文件离线网页工具，面向《明日方舟》卫戍协议·规程的 ban 位与配队规划：支持 145 条干员记录、机械队 / 人工队双规划器、0–8 颗转职球、任意盟约占位和「⭐😡指数排行榜」。
 
 > **在线试玩**：<https://05160721.github.io/four-jia-star-anger/>  
-> **GitHub 仓库**：<https://github.com/05160721/four-jia-star-anger>
+> **GitHub 仓库**：<https://github.com/05160721/four-jia-star-anger>  
+> **下载单文件**：[Releases](https://github.com/05160721/four-jia-star-anger/releases/tag/v1.0.0)
 
 ![模拟器总览](assets/overview.png)
 
