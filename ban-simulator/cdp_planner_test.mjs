@@ -189,16 +189,16 @@ const gearUi = await evaluate(`(() => {
   };
 })()`);
 assert.equal(gearUi.ball.name, '变形同构体');
-assert.equal(gearUi.ball.tier, '6阶');
+assert.equal(gearUi.ball.tier, 'Ⅵ阶');
 assert.equal(gearUi.ball.hasCheck, true);
 assert.match(gearUi.ball.checkLabel, /变形同构体/);
 const tierByName = Object.fromEntries(gearUi.gear.map((row) => [row.name, row.tier]));
 for (const [name, tier] of Object.entries({
-  '维式重锤（任一）': '1–6阶',
-  '阿戈尔重刃': '3阶',
-  '叙拉古正装': '3阶',
-  '卡西米尔竞技旗': '4阶',
-  '莱塔尼亚小鼓': '4阶',
+  '维式重锤（任一）': 'Ⅰ–Ⅵ阶',
+  '阿戈尔重刃': 'Ⅲ阶',
+  '叙拉古正装': 'Ⅲ阶',
+  '卡西米尔竞技旗': 'Ⅳ阶',
+  '莱塔尼亚小鼓': 'Ⅳ阶',
 })) {
   assert.equal(tierByName[name], tier, `bad tier for ${name}`);
 }

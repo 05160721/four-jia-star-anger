@@ -180,6 +180,7 @@ await click('#manualBalls [data-ball-apply]');
 await waitForBallCount(2);
 const n2 = await evaluate(`(() => {
   const backup = Array.from(document.querySelectorAll('#manualBody .backup-item')).map(item => ({
+    name: item.querySelector('.gear-copy strong')?.textContent || '',
     text: item.innerText.replace(/\\s+/g, ' '),
     host: (item.querySelector('.gear-copy small')?.innerText || '').match(/给 (.+?)(?: · |$)/)?.[1] || '',
     tier: item.querySelector('.gear-tier')?.textContent || '',
@@ -195,6 +196,7 @@ const n2 = await evaluate(`(() => {
 })()`);
 console.log('manual N=2', n2);
 assert.equal(n2.backup.length, 2);
+assert.equal(new Set(n2.backup.map(item => item.name)).size, 2);
 assert.equal(new Set(n2.backup.map(item => item.host)).size, 2);
 assert.equal(n2.backup.some(item => item.host === '暴躁铁皮'), false);
 for (const item of n2.backup) {
@@ -226,6 +228,7 @@ for (let count = 3; count <= 8; count += 1) {
 }
 const n8 = await evaluate(`(() => {
   const backup = Array.from(document.querySelectorAll('#manualBody .backup-item')).map(item => ({
+    name: item.querySelector('.gear-copy strong')?.textContent || '',
     host: (item.querySelector('.gear-copy small')?.innerText || '').match(/给 (.+?)(?: · |$)/)?.[1] || '',
     text: item.innerText.replace(/\\s+/g, ' '),
     tier: item.querySelector('.gear-tier')?.textContent || '',
@@ -240,6 +243,7 @@ const n8 = await evaluate(`(() => {
 })()`);
 console.log('manual N=8 hosts', n8.backup.map(item => item.host));
 assert.equal(n8.backup.length, 8);
+assert.equal(new Set(n8.backup.map(item => item.name)).size, 8);
 assert.equal(new Set(n8.backup.map(item => item.host)).size, 8);
 assert.equal(n8.backup.some(item => item.host === '暴躁铁皮'), false);
 assert.equal(n8.backup.some(item => item.host === '魔王'), true);
@@ -250,7 +254,7 @@ for (const item of n8.backup) {
 }
 assert.equal(n8.plusDisabled, true);
 assert.match(n8.ballText, /推荐购买 2 颗/);
-assert.match(n8.ballText, /当前 8 球：七人 24 \+ 球 24 = 48 金/);
+assert.match(n8.ballText, /当前 8 球：七人 23 \+ 球 24 = 47 金/);
 
 await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
 await sleep(300);

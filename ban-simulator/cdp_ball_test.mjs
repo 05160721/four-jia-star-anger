@@ -109,11 +109,11 @@ async function assertNoGearOverlap(label) {
   const overlap = snapshot.backup.filter((name) => snapshot.main.includes(name));
   assert.deepEqual(overlap, [], `${label}: backup repeats Ironhide gear: ${overlap.join(', ')}`);
   assert.ok(
-    Object.values(snapshot.counts).every((count) => count <= 2),
-    `${label}: equipment total count exceeds two: ${JSON.stringify(snapshot.counts)}`,
+    Object.values(snapshot.counts).every((count) => count <= 1),
+    `${label}: duplicate equipment in plan: ${JSON.stringify(snapshot.counts)}`,
   );
   assert.equal(snapshot.ball.name, '变形同构体');
-  assert.equal(snapshot.ball.tier, '6阶');
+  assert.equal(snapshot.ball.tier, 'Ⅵ阶');
   assert.equal(snapshot.ball.hasCheck, true);
   for (const row of [...snapshot.mainRows, ...snapshot.backupRows]) {
     assert.ok(row.tier, `${label}: missing tier for ${row.name}`);
@@ -177,7 +177,7 @@ assert.match(initial.recommendedRows[0], /^3/);
 assert.equal(initial.applyButton, true);
 assert.match(initial.ballText, /推荐购买 3 个/);
 assert.match(initial.ballText, /再买 2 个/);
-assert.match(initial.ballText, /推荐档：六人 20 \+ 球 9 = 29 金 \/ 阈值 30 金/);
+assert.match(initial.ballText, /推荐档：六人 21 \+ 球 9 = 30 金 \/ 阈值 30 金/);
 assert.match(initial.ballText, /当前 1 球：六人 20 \+ 球 3 = 23 金/);
 assert.match(initial.tableText, /推荐/);
 
@@ -284,7 +284,7 @@ const n3 = await evaluate(`(() => ({
 }))()`);
 console.log('N=3', n3);
 assert.equal(n3.backupCount, 2);
-assert.match(n3.stateText, /当前 3 球：六人 20 \+ 球 9 = 29 金/);
+assert.match(n3.stateText, /当前 3 球：六人 21 \+ 球 9 = 30 金/);
 assert.equal(n3.applyButton, false);
 assert.doesNotMatch(n3.currentRow, /超出阈值/);
 await assertNoGearOverlap('N=3');
@@ -333,7 +333,7 @@ assert.equal(new Set(n8.hosts).size, 7);
 assert.equal(n8.hosts.includes('暴躁铁皮'), false);
 assert.equal(n8.plusDisabled, true);
 assert.match(n8.stateText, /推荐购买 3 个/);
-assert.match(n8.stateText, /当前 8 球：六人 21 \+ 球 24 = 45 金/);
+assert.match(n8.stateText, /当前 8 球：六人 19 \+ 球 24 = 43 金/);
 await assertNoGearOverlap('N=8');
 
 await click('#ironhideBalls [data-ball-apply]');
