@@ -31,6 +31,12 @@ game data. The tables in `卫戍协议规程_全干员盟约.json/.md/.xlsx` are
 derived from the public sources above plus the requested self-carried
 operator addition.
 
+Equipment tier labels (1–6阶) were checked against the community
+[StrongholdAssistant](https://github.com/LBEILC/StrongholdAssistant)
+Regulation equipment table (2026-11-09). They are descriptive game data and
+do not imply affiliation with that project. If the game changes a tier, the
+in-game display should be treated as authoritative.
+
 ## Open-source software
 
 - [js-lp-solver](https://github.com/JWally/jsLPSolver) — the bundled

@@ -174,6 +174,39 @@ const litText = result.lits.map((x) => x.head).join('\n');
 for (const name of ['维多利亚', '谢拉格', '阿戈尔', '叙拉古', '卡西米尔', '乌萨斯', '莱塔尼亚', '灵巧', '调和', '协防干员', '奥术']) {
   assert.match(litText, new RegExp(name));
 }
+const gearUi = await evaluate(`(() => {
+  const body = document.getElementById('ironhideBody');
+  const rowInfo = (row) => ({
+    name: row.querySelector('.gear-title strong')?.textContent || '',
+    tier: row.querySelector('.gear-tier')?.textContent || '',
+    hasCheck: !!row.querySelector('.gear-check'),
+    checkLabel: row.querySelector('.gear-check')?.getAttribute('aria-label') || '',
+  });
+  const ball = body.querySelector('.ironhide-gear-ball');
+  return {
+    ball: rowInfo(ball),
+    gear: Array.from(body.querySelectorAll('.ironhide-gear-item:not(.is-empty)')).map(rowInfo),
+  };
+})()`);
+assert.equal(gearUi.ball.name, '变形同构体');
+assert.equal(gearUi.ball.tier, '6阶');
+assert.equal(gearUi.ball.hasCheck, true);
+assert.match(gearUi.ball.checkLabel, /变形同构体/);
+const tierByName = Object.fromEntries(gearUi.gear.map((row) => [row.name, row.tier]));
+for (const [name, tier] of Object.entries({
+  '维式重锤（任一）': '1–6阶',
+  '阿戈尔重刃': '3阶',
+  '叙拉古正装': '3阶',
+  '卡西米尔竞技旗': '4阶',
+  '莱塔尼亚小鼓': '4阶',
+})) {
+  assert.equal(tierByName[name], tier, `bad tier for ${name}`);
+}
+for (const row of gearUi.gear) {
+  assert.ok(row.tier, `missing tier for ${row.name}`);
+  assert.equal(row.hasCheck, true, `missing checkbox for ${row.name}`);
+  assert.match(row.checkLabel, /标记已获得/);
+}
 const carryWithSample = await carryStates();
 assert.equal(carryWithSample.every((item) => !item.checked && !item.disabled), true);
 console.log('all-off carry sample plan ok');

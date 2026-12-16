@@ -163,6 +163,34 @@
     '聚合': '聚合急救箱',
     '奥术': '奥术法阵',
   };
+  // In-game equipment tiers (1-6), checked against the Regulation
+  // equipment table in StrongholdAssistant (see THIRD_PARTY_NOTICES.md).
+  // “维式重锤（任一）” means any hammer variant, whose tiers span 1-6.
+  const IRONHIDE_ITEM_TIERS = {
+    '炎国短刀': [3],
+    '萨尔贡浓茶': [2],
+    '维式重锤（任一）': [1, 2, 3, 4, 5, 6],
+    '谢拉格不融冰': [4],
+    '阿戈尔重刃': [3],
+    '叙拉古正装': [3],
+    '卡西米尔竞技旗': [4],
+    '乌萨斯呼吸器': [3],
+    '伊比利亚骨刺刀': [3],
+    '莱塔尼亚小鼓': [4],
+    '精准狙击镜': [3],
+    '迅捷作战粮': [3],
+    '灵巧涡轮手套': [2],
+    '坚守盾牌': [1],
+    '突袭手雷': [3],
+    '不屈弹射器': [2],
+    '聚合急救箱': [2],
+    '奥术法阵': [3],
+    '变形同构体': [6],
+  };
+  const IRONHIDE_ITEM_TIER_NOTES = {
+    '维式重锤（任一）': '维式重锤系列：1阶 维式重锤 / 2阶 战栗维式重锤 / 3阶 坚固维式重锤 / 加速维式重锤 / 4阶 灼燃维式重锤 / 5阶 电流维式重锤 / 6阶 终极维式重锤',
+  };
+  const IRONHIDE_MORPH_ITEM = '变形同构体';
   const IRONHIDE_OP = OPERATORS.find((op) => op.name === IRONHIDE_NAME);
   const IRONHIDE_KING = OPERATORS.find((op) => op.name === IRONHIDE_KING_NAME);
   const IRONHIDE_CARRY_NAMES = ['华法琳', '帕拉斯', '塞雷娅'];
@@ -232,6 +260,7 @@
     ballCount: 1,
     manualCarry: Object.fromEntries(MANUAL_CARRY_NAMES.map((name) => [name, false])),
     manualBallCount: 0,
+    gearChecklist: {},
   };
 
   const els = {
@@ -309,6 +338,66 @@
     return state.core.size === CORE_LIMIT && state.minor.size === MINOR_LIMIT;
   }
 
+  function sanitizeGearChecklist(raw) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+    const normalized = {};
+    for (const [key, value] of Object.entries(raw)) {
+      if (typeof key !== 'string' || !value || typeof value !== 'object' || Array.isArray(value)) continue;
+      const checkedCopies = {};
+      for (const [itemName, copies] of Object.entries(value)) {
+        if (typeof itemName !== 'string' || !Array.isArray(copies)) continue;
+        const checked = [...new Set(copies
+          .map((copy) => Number(copy))
+          .filter((copy) => Number.isInteger(copy) && copy >= 1 && copy <= 2))]
+          .sort((a, b) => a - b);
+        if (checked.length) checkedCopies[itemName] = checked;
+      }
+      if (Object.keys(checkedCopies).length) normalized[key] = checkedCopies;
+    }
+    return normalized;
+  }
+
+  function gearChecklistKey(mode) {
+    return [
+      mode.key,
+      [...state.core].sort().join('|'),
+      [...state.minor].sort().join('|'),
+    ].join('::');
+  }
+
+  function gearChecklistForMode(mode) {
+    const checklist = state.gearChecklist[gearChecklistKey(mode)];
+    return checklist && typeof checklist === 'object' && !Array.isArray(checklist) ? checklist : {};
+  }
+
+  function gearObtainedCopies(mode, itemName) {
+    const copies = gearChecklistForMode(mode)[itemName];
+    return Array.isArray(copies) ? copies : [];
+  }
+
+  function isGearObtained(mode, itemName, copyIndex) {
+    return gearObtainedCopies(mode, itemName).includes(copyIndex);
+  }
+
+  function setGearObtained(mode, itemName, copyIndex, obtained) {
+    const key = gearChecklistKey(mode);
+    const previous = state.gearChecklist[key] && typeof state.gearChecklist[key] === 'object'
+      ? state.gearChecklist[key]
+      : {};
+    const next = { ...previous };
+    const current = Array.isArray(next[itemName]) ? next[itemName] : [];
+    const copies = new Set(current);
+    if (obtained) copies.add(copyIndex);
+    else copies.delete(copyIndex);
+    const normalized = [...copies]
+      .filter((copy) => Number.isInteger(copy) && copy >= 1 && copy <= 2)
+      .sort((a, b) => a - b);
+    if (normalized.length) next[itemName] = normalized;
+    else delete next[itemName];
+    if (Object.keys(next).length) state.gearChecklist[key] = next;
+    else delete state.gearChecklist[key];
+  }
+
   function saveState() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
@@ -322,6 +411,7 @@
         ballCount: state.ballCount,
         manualCarry: state.manualCarry,
         manualBallCount: state.manualBallCount,
+        gearChecklist: state.gearChecklist,
       }));
     } catch (_) {
       // localStorage may be unavailable for some file:// setups.
@@ -361,6 +451,7 @@
       state.manualBallCount = Number.isInteger(saved.manualBallCount)
         ? Math.min(PLANNER_MODES.manual.maxBalls, Math.max(PLANNER_MODES.manual.minBalls, saved.manualBallCount))
         : PLANNER_MODES.manual.defaultBalls;
+      state.gearChecklist = sanitizeGearChecklist(saved.gearChecklist);
       return true;
     } catch (_) {
       return false;
@@ -831,6 +922,32 @@
 
   function ironhideItemName(name) {
     return IRONHIDE_ITEM_BY_COVENANT[name] || name;
+  }
+
+  function ironhideTierInfo(itemName) {
+    const tiers = [...new Set(IRONHIDE_ITEM_TIERS[itemName] || [])].sort((a, b) => a - b);
+    if (!tiers.length) return { label: '', note: '' };
+    const contiguous = tiers.every((tier, index) => index === 0 || tier === tiers[index - 1] + 1);
+    let label;
+    if (tiers.length === 1) label = `${tiers[0]}阶`;
+    else if (contiguous) label = `${tiers[0]}–${tiers[tiers.length - 1]}阶`;
+    else label = `${tiers.join('/')}阶`;
+    return {
+      label,
+      note: IRONHIDE_ITEM_TIER_NOTES[itemName] || `装备阶数：${label}`,
+    };
+  }
+
+  function ironhideTierBadgeHTML(itemName) {
+    const tier = ironhideTierInfo(itemName);
+    if (!tier.label) return '';
+    return `<span class="gear-tier" title="${escapeHTML(tier.note)}" aria-label="装备阶数 ${escapeHTML(tier.label)}">${escapeHTML(tier.label)}</span>`;
+  }
+
+  function ironhideGearCheckHTML(mode, itemName, copyIndex) {
+    const obtained = isGearObtained(mode, itemName, copyIndex);
+    const copyLabel = copyIndex > 1 ? `（第 ${copyIndex} 件）` : '';
+    return `<input type="checkbox" class="gear-check" data-gear-key="${escapeHTML(itemName)}" data-gear-index="${copyIndex}" aria-label="标记已获得${escapeHTML(itemName)}${copyLabel}" title="勾选表示已拿到"${obtained ? ' checked' : ''}>`;
   }
 
   function ironhideThreshold(name) {
@@ -1447,24 +1564,32 @@
     return `<div class="ironhide-team-grid">${cards}</div>`;
   }
 
-  function ironhideGearHTML(transfers, essentialTransfers) {
+  function ironhideGearHTML(transfers, essentialTransfers, mode = PLANNER_MODES.ironhide) {
     const ordered = transfers.slice().sort((a, b) => (
       Number(essentialTransfers.has(b)) - Number(essentialTransfers.has(a))
       || IRONHIDE_TRANSFERS.indexOf(a) - IRONHIDE_TRANSFERS.indexOf(b)
     ));
+    const occurrence = new Map();
     const items = ordered.map((name) => {
       const essential = essentialTransfers.has(name);
       const banned = ironhideIsBannedCovenant(name);
       const accent = COLORS[name] || 'var(--mint)';
       const itemName = ironhideItemName(name);
+      const copyIndex = (occurrence.get(itemName) || 0) + 1;
+      occurrence.set(itemName, copyIndex);
+      const obtained = isGearObtained(mode, itemName, copyIndex);
       return `
-        <div class="ironhide-gear-item ${essential ? 'is-essential' : 'is-free'}" title="${essential ? '移除后该盟约将无法点亮' : '不影响点亮数量，可自由替换'}">
+        <div class="ironhide-gear-item ${essential ? 'is-essential' : 'is-free'}${obtained ? ' is-got' : ''}" title="${essential ? '移除后该盟约将无法点亮' : '不影响点亮数量，可自由替换'}">
           <span class="gear-sigil" style="--accent:${accent}" aria-hidden="true">${escapeHTML(sigilOf(name))}</span>
           <div class="gear-copy">
-            <strong>${escapeHTML(itemName)}</strong>
+            <div class="gear-title">
+              <strong>${escapeHTML(itemName)}</strong>
+              ${ironhideTierBadgeHTML(itemName)}
+            </div>
             <small>→ ${escapeHTML(name)}${banned ? ' · 本局被ban' : ''}</small>
           </div>
           <span class="gear-state${essential ? '' : ' is-free'}">${essential ? '点亮关键' : '自由位'}</span>
+          ${ironhideGearCheckHTML(mode, itemName, copyIndex)}
         </div>
       `;
     }).join('');
@@ -1486,14 +1611,20 @@
     if (freeCount) parts.push(`${freeCount} 件自由`);
     if (emptyCount) parts.push(`${emptyCount} 槽空余`);
     const summary = parts.length ? parts.join(' · ') : '本局未装配转职装备';
+    const ballItem = IRONHIDE_MORPH_ITEM;
+    const ballObtained = isGearObtained(mode, ballItem, 1);
     return `
-      <div class="ironhide-gear-ball">
+      <div class="ironhide-gear-ball${ballObtained ? ' is-got' : ''}">
         <span class="gear-ball-icon" aria-hidden="true">转</span>
         <div class="gear-ball-copy">
-          <strong>变形同构体</strong>
+          <div class="gear-title">
+            <strong>${escapeHTML(ballItem)}</strong>
+            ${ironhideTierBadgeHTML(ballItem)}
+          </div>
           <small>固定 · 当前驱动 ${transfers.length} / 5 件转职装备</small>
         </div>
         <span class="gear-state is-fixed">固定</span>
+        ${ironhideGearCheckHTML(mode, ballItem, 1)}
       </div>
       <div class="ironhide-gear-list">${items}${emptySlots}</div>
       <p class="ironhide-gear-note">${summary}${freeCount ? '；自由位可换成其他转职装备，不影响点亮数。' : ''}${emptyCount ? '；空余槽位可装其他装备。' : ''}</p>
@@ -1502,23 +1633,32 @@
 
   function ironhideBackupHTML(plan, mode = PLANNER_MODES.ironhide) {
     const extras = plan.extras || [];
+    const occurrence = new Map();
     const items = extras.map((token, index) => {
       const essential = token.essential;
       const banned = ironhideIsBannedCovenant(token.target);
       const accent = COLORS[token.target] || 'var(--mint)';
       const weak = IRONHIDE_WEAK_COVENANTS.has(token.target);
+      const itemName = ironhideItemName(token.target);
+      const copyIndex = (occurrence.get(itemName) || 0) + 1;
+      occurrence.set(itemName, copyIndex);
+      const obtained = isGearObtained(mode, itemName, copyIndex);
       const itemTitle = mode.hasStrategy
         ? `${token.target}${weak ? '（给暴躁效果较弱，优先备选）' : ''}`
         : token.target;
       return `
-        <div class="backup-item${essential ? ' is-essential' : ' is-free'}${weak && mode.hasStrategy ? ' is-weak-transfer' : ''}" title="${escapeHTML(itemTitle)}">
+        <div class="backup-item${essential ? ' is-essential' : ' is-free'}${weak && mode.hasStrategy ? ' is-weak-transfer' : ''}${obtained ? ' is-got' : ''}" title="${escapeHTML(itemTitle)}">
           <span class="backup-order">${String(index + 1).padStart(2, '0')}</span>
           <span class="gear-sigil" style="--accent:${accent}" aria-hidden="true">${escapeHTML(sigilOf(token.target))}</span>
           <div class="gear-copy">
-            <strong>${escapeHTML(ironhideItemName(token.target))}</strong>
+            <div class="gear-title">
+              <strong>${escapeHTML(itemName)}</strong>
+              ${ironhideTierBadgeHTML(itemName)}
+            </div>
             <small>→ ${escapeHTML(token.target)} · 给 ${escapeHTML(token.host ? token.host.name : '未分配')}${banned ? ' · 本局被ban' : ''}</small>
           </div>
           <span class="gear-state${essential ? '' : ' is-free'}">${essential ? '点亮关键' : '自由位'}</span>
+          ${ironhideGearCheckHTML(mode, itemName, copyIndex)}
         </div>
       `;
     }).join('');
@@ -1529,8 +1669,8 @@
       ? '<p class="ironhide-unlit">当前只启用暴躁自用的 1 颗转职球，暂无可分配给队友的备选装备。把转职球数量调到 2 以上可查看备选栏。</p>'
       : '<p class="ironhide-unlit">当前没有启用转职球。把转职球数量调到 1 以上可查看备选栏。</p>';
     const note = mode.hasStrategy
-      ? '备选栏不会与暴躁铁皮装备栏重复；迅捷 / 灵巧 / 聚合仍尽量放备选栏。同一转职装备最多给两名队友各一件，每名非暴躁干员最多携带 1 颗额外转职球。'
-      : '魔王与 7 名自选干员每人最多携带 1 颗转职球 + 1 件转职装备；所有转职装备都在这里显示。';
+      ? '备选栏不会与暴躁铁皮装备栏重复；迅捷 / 灵巧 / 聚合仍尽量放备选栏。同一转职装备最多给两名队友各一件，每名非暴躁干员最多携带 1 颗额外转职球。勾选表示已拿到，勾选状态按当前 ban 位保存在本机。'
+      : '魔王与 7 名自选干员每人最多携带 1 颗转职球 + 1 件转职装备；所有转职装备都在这里显示。勾选表示已拿到，勾选状态按当前 ban 位保存在本机。';
     return `
       <section class="planner-block ironhide-backup-block">
         <div class="planner-block-head">
@@ -1638,7 +1778,7 @@
             <h3>暴躁铁皮 · 6 装备槽</h3>
             <span>暴躁自用球 · ${plan.transfers.length} / 5 件转职装备</span>
           </div>
-          ${ironhideGearHTML(plan.transfers, plan.essentialTransfers)}
+          ${ironhideGearHTML(plan.transfers, plan.essentialTransfers, mode)}
         </section>` : '';
     return `
       <div class="ironhide-scorebar">
@@ -2255,6 +2395,19 @@
           if (!Number.isFinite(step) || step === 0) return;
           const next = Math.min(mode.maxBalls, Math.max(mode.minBalls, plannerBallCount(mode) + step));
           setPlannerBallCount(mode, next);
+          saveState();
+          updateUI();
+        });
+      }
+
+      if (dom.body) {
+        dom.body.addEventListener('change', (event) => {
+          const checkbox = event.target.closest('.gear-check');
+          if (!checkbox) return;
+          const itemName = checkbox.dataset.gearKey;
+          const copyIndex = Number(checkbox.dataset.gearIndex);
+          if (!itemName || !Number.isInteger(copyIndex) || copyIndex < 1) return;
+          setGearObtained(mode, itemName, copyIndex, checkbox.checked);
           saveState();
           updateUI();
         });

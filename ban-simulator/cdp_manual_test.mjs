@@ -182,6 +182,8 @@ const n2 = await evaluate(`(() => {
   const backup = Array.from(document.querySelectorAll('#manualBody .backup-item')).map(item => ({
     text: item.innerText.replace(/\\s+/g, ' '),
     host: (item.querySelector('.gear-copy small')?.innerText || '').match(/给 (.+?)(?: · |$)/)?.[1] || '',
+    tier: item.querySelector('.gear-tier')?.textContent || '',
+    hasCheck: !!item.querySelector('.gear-check'),
   }));
   return {
     backup,
@@ -197,10 +199,25 @@ assert.equal(new Set(n2.backup.map(item => item.host)).size, 2);
 assert.equal(n2.backup.some(item => item.host === '暴躁铁皮'), false);
 for (const item of n2.backup) {
   assert.ok(item.host === '魔王' || n2.ops.includes(item.host), `unexpected host ${item.host}`);
+  assert.ok(item.tier, 'manual backup gear is missing its tier');
+  assert.equal(item.hasCheck, true, 'manual backup gear is missing its checkbox');
 }
 assert.match(n2.ballText, /当前 2 球：七人 24 \+ 球 6 = 30 金/);
 assert.equal(n2.applyButton, false);
 assert.equal(n2.hasGearBlock, false);
+
+await click('#manualBody .backup-item .gear-check');
+await waitFor(`!!document.querySelector('#manualBody .backup-item .gear-check:checked')`);
+const manualCheckedGear = await evaluate(`(() => {
+  const item = document.querySelector('#manualBody .backup-item');
+  return {
+    got: !!item?.classList.contains('is-got'),
+    checked: !!item?.querySelector('.gear-check')?.checked,
+  };
+})()`);
+assert.deepEqual(manualCheckedGear, { got: true, checked: true });
+await click('#manualBody .backup-item .gear-check:checked');
+await waitFor(`!document.querySelector('#manualBody .backup-item .gear-check:checked')`);
 
 // Eight balls must occupy 魔王 + the 7 chosen operators exactly once each.
 for (let count = 3; count <= 8; count += 1) {
@@ -211,6 +228,8 @@ const n8 = await evaluate(`(() => {
   const backup = Array.from(document.querySelectorAll('#manualBody .backup-item')).map(item => ({
     host: (item.querySelector('.gear-copy small')?.innerText || '').match(/给 (.+?)(?: · |$)/)?.[1] || '',
     text: item.innerText.replace(/\\s+/g, ' '),
+    tier: item.querySelector('.gear-tier')?.textContent || '',
+    hasCheck: !!item.querySelector('.gear-check'),
   }));
   return {
     backup,
@@ -226,6 +245,8 @@ assert.equal(n8.backup.some(item => item.host === '暴躁铁皮'), false);
 assert.equal(n8.backup.some(item => item.host === '魔王'), true);
 for (const item of n8.backup) {
   assert.ok(item.host === '魔王' || n8.ops.includes(item.host), `unexpected host ${item.host}`);
+  assert.ok(item.tier, 'manual N=8 backup gear is missing its tier');
+  assert.equal(item.hasCheck, true, 'manual N=8 backup gear is missing its checkbox');
 }
 assert.equal(n8.plusDisabled, true);
 assert.match(n8.ballText, /推荐购买 2 颗/);

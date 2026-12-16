@@ -66,7 +66,11 @@ for (let i = 0; i < 200; i += 1) {
 // Reload with a clean local state to catch any JS exceptions from the complete boot path.
 await evaluate('localStorage.clear()');
 await send('Page.reload', { ignoreCache: true });
-await sleep(1200);
+for (let i = 0; i < 200; i += 1) {
+  const state = await evaluate(`({ ready: document.readyState, title: document.title })`);
+  if (state.ready === 'complete' && /BAN位模拟器/.test(state.title)) break;
+  await sleep(100);
+}
 
 const title = await evaluate('document.title');
 assert.match(title, /BAN位模拟器/);

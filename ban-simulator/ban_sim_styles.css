@@ -2257,6 +2257,7 @@ a:focus-visible {
 
 .gear-ball-copy {
   display: flex;
+  flex: 1;
   flex-direction: column;
   min-width: 0;
   line-height: 1.25;
@@ -2346,6 +2347,81 @@ a:focus-visible {
   font-size: 9px;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.gear-title {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.gear-title > strong {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.gear-tier {
+  flex: 0 0 auto;
+  padding: 0 4px;
+  color: var(--gold);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  line-height: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid rgba(244, 199, 104, 0.28);
+  border-radius: 2px;
+  background: rgba(244, 199, 104, 0.045);
+}
+
+.gear-check {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: 1px solid rgba(96, 242, 199, 0.42);
+  border-radius: 3px;
+  background-color: rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+}
+
+.gear-check:hover {
+  border-color: var(--mint);
+  background-color: rgba(96, 242, 199, 0.08);
+}
+
+.gear-check:checked {
+  border-color: var(--mint);
+  background-color: rgba(96, 242, 199, 0.16);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.2 8.3l3 3 6.4-6.8' fill='none' stroke='%2360f2c7' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 12px 12px;
+}
+
+.gear-check:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 2px;
+}
+
+.ironhide-gear-item.is-got,
+.backup-item.is-got,
+.ironhide-gear-ball.is-got {
+  box-shadow: inset 0 0 0 1px rgba(96, 242, 199, 0.12);
+}
+
+.ironhide-gear-item.is-got,
+.backup-item.is-got {
+  background-image: linear-gradient(90deg, rgba(96, 242, 199, 0.075), transparent 72%);
+}
+
+.ironhide-gear-item.is-got .gear-copy strong,
+.backup-item.is-got .gear-copy strong,
+.ironhide-gear-ball.is-got .gear-ball-copy strong {
+  color: var(--mint);
 }
 
 .gear-state {

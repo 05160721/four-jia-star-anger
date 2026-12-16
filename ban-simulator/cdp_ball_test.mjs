@@ -81,14 +81,30 @@ async function normalized(selector) {
 }
 async function assertNoGearOverlap(label) {
   const snapshot = await evaluate(`(() => {
-    const main = Array.from(document.querySelectorAll('#ironhideView .ironhide-gear-item .gear-copy strong'))
-      .map((el) => el.textContent)
-      .filter((name) => name !== '空余装备槽');
-    const backup = Array.from(document.querySelectorAll('#ironhideView .backup-item .gear-copy strong'))
-      .map((el) => el.textContent);
+    const rowInfo = (row) => ({
+      name: row.querySelector('.gear-copy strong')?.textContent || '',
+      tier: row.querySelector('.gear-tier')?.textContent || '',
+      hasCheck: !!row.querySelector('.gear-check'),
+    });
+    const mainRows = Array.from(document.querySelectorAll('#ironhideView .ironhide-gear-item:not(.is-empty)')).map(rowInfo);
+    const backupRows = Array.from(document.querySelectorAll('#ironhideView .backup-item')).map(rowInfo);
+    const main = mainRows.map((row) => row.name);
+    const backup = backupRows.map((row) => row.name);
+    const ball = document.querySelector('#ironhideView .ironhide-gear-ball');
     const counts = {};
     for (const name of [...main, ...backup]) counts[name] = (counts[name] || 0) + 1;
-    return { main, backup, counts };
+    return {
+      main,
+      backup,
+      counts,
+      mainRows,
+      backupRows,
+      ball: {
+        name: ball?.querySelector('.gear-ball-copy strong')?.textContent || '',
+        tier: ball?.querySelector('.gear-tier')?.textContent || '',
+        hasCheck: !!ball?.querySelector('.gear-check'),
+      },
+    };
   })()`);
   const overlap = snapshot.backup.filter((name) => snapshot.main.includes(name));
   assert.deepEqual(overlap, [], `${label}: backup repeats Ironhide gear: ${overlap.join(', ')}`);
@@ -96,6 +112,13 @@ async function assertNoGearOverlap(label) {
     Object.values(snapshot.counts).every((count) => count <= 2),
     `${label}: equipment total count exceeds two: ${JSON.stringify(snapshot.counts)}`,
   );
+  assert.equal(snapshot.ball.name, '变形同构体');
+  assert.equal(snapshot.ball.tier, '6阶');
+  assert.equal(snapshot.ball.hasCheck, true);
+  for (const row of [...snapshot.mainRows, ...snapshot.backupRows]) {
+    assert.ok(row.tier, `${label}: missing tier for ${row.name}`);
+    assert.equal(row.hasCheck, true, `${label}: missing checkbox for ${row.name}`);
+  }
   return snapshot;
 }
 
@@ -184,6 +207,73 @@ assert.match(n2.stateText, /推荐购买 3 个/);
 assert.equal(n2.lit, '12');
 await assertNoGearOverlap('N=2');
 
+const n2Gear = await evaluate(`(() => {
+  const item = document.querySelector('#ironhideView .backup-item');
+  const input = item?.querySelector('.gear-check');
+  return {
+    name: item?.querySelector('.gear-copy strong')?.textContent || '',
+    tier: item?.querySelector('.gear-tier')?.textContent || '',
+    checked: !!input?.checked,
+    got: !!item?.classList.contains('is-got'),
+  };
+})()`);
+assert.ok(n2Gear.name);
+assert.ok(n2Gear.tier);
+assert.equal(n2Gear.checked, false);
+assert.equal(n2Gear.got, false);
+await click('#ironhideView .backup-item .gear-check');
+await waitFor(`!!document.querySelector('#ironhideView .backup-item .gear-check:checked')`);
+const checkedGear = await evaluate(`(() => {
+  const item = document.querySelector('#ironhideView .backup-item');
+  return {
+    got: !!item?.classList.contains('is-got'),
+    checked: !!item?.querySelector('.gear-check')?.checked,
+  };
+})()`);
+assert.deepEqual(checkedGear, { got: true, checked: true });
+const savedGear = await evaluate(`(() => {
+  const state = JSON.parse(localStorage.getItem('sp_regulation_ban_simulator_v1') || '{}');
+  const found = [];
+  for (const [key, copiesByItem] of Object.entries(state.gearChecklist || {})) {
+    if (!key.startsWith('ironhide::')) continue;
+    for (const [name, copies] of Object.entries(copiesByItem || {})) {
+      if (name === ${JSON.stringify(n2Gear.name)}) found.push({ key, name, copies });
+    }
+  }
+  return found;
+})()`);
+console.log('gear checklist saved', savedGear);
+assert.ok(savedGear.some((entry) => entry.name === n2Gear.name && Array.isArray(entry.copies) && entry.copies.includes(1)));
+
+await send('Page.reload', { ignoreCache: true });
+await sleep(1000);
+await waitFor(`document.readyState === 'complete' && /BAN位模拟器/.test(document.title)`, 20000);
+await waitFor(`document.getElementById('ironhideView').hidden === false`);
+await waitForBallCount(2);
+await waitForPlan();
+await waitFor(`Array.from(document.querySelectorAll('#ironhideView .backup-item')).some((item) => item.querySelector('.gear-copy strong')?.textContent === ${JSON.stringify(n2Gear.name)} && item.querySelector('.gear-check')?.checked)`);
+const persistedGear = await evaluate(`(() => {
+  const item = Array.from(document.querySelectorAll('#ironhideView .backup-item')).find((row) => row.querySelector('.gear-copy strong')?.textContent === ${JSON.stringify(n2Gear.name)});
+  return {
+    got: !!item?.classList.contains('is-got'),
+    checked: !!item?.querySelector('.gear-check')?.checked,
+  };
+})()`);
+assert.deepEqual(persistedGear, { got: true, checked: true });
+await click('#ironhideView .backup-item .gear-check:checked');
+await waitFor(`!document.querySelector('#ironhideView .backup-item .gear-check:checked')`);
+const clearedGear = await evaluate(`(() => {
+  const state = JSON.parse(localStorage.getItem('sp_regulation_ban_simulator_v1') || '{}');
+  const found = [];
+  for (const copiesByItem of Object.values(state.gearChecklist || {})) {
+    for (const [name, copies] of Object.entries(copiesByItem || {})) {
+      if (name === ${JSON.stringify(n2Gear.name)} && Array.isArray(copies) && copies.length) found.push(name);
+    }
+  }
+  return found;
+})()`);
+assert.deepEqual(clearedGear, []);
+
 await click('#ironhideBalls [data-ball-step="1"]');
 await waitForBallCount(3);
 const n3 = await evaluate(`(() => ({
@@ -198,6 +288,18 @@ assert.match(n3.stateText, /当前 3 球：六人 20 \+ 球 9 = 29 金/);
 assert.equal(n3.applyButton, false);
 assert.doesNotMatch(n3.currentRow, /超出阈值/);
 await assertNoGearOverlap('N=3');
+assert.deepEqual(
+  await evaluate(`Array.from(document.querySelectorAll('#ironhideView .backup-item .gear-check')).map((input) => input.checked)`),
+  [false, false],
+);
+await click('#ironhideView .backup-item:nth-child(2) .gear-check');
+await waitFor(`document.querySelectorAll('#ironhideView .backup-item .gear-check')[1]?.checked === true`);
+assert.deepEqual(
+  await evaluate(`Array.from(document.querySelectorAll('#ironhideView .backup-item .gear-check')).map((input) => input.checked)`),
+  [false, true],
+);
+await click('#ironhideView .backup-item:nth-child(2) .gear-check');
+await waitFor(`Array.from(document.querySelectorAll('#ironhideView .backup-item .gear-check')).every((input) => !input.checked)`);
 
 await click('#ironhideBalls [data-ball-step="1"]');
 await waitForBallCount(4);
